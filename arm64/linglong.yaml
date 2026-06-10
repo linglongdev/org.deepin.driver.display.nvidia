@@ -1,12 +1,12 @@
 version: "1"
 
 package:
-  id: org.deepin.driver.display.nvidia.580-119-02
-  name: NVIDIA-Linux-aarch64-580.119.02
-  version: 1.0.0.1
+  id: org.deepin.driver.display.nvidia.535.183.06
+  name: NVIDIA-Linux-aarch64-535.183.06
+  version: 1.0.0.0
   kind: extension
   description: |
-    nvidia display driver version 580.119.02
+    nvidia display driver version 535.183.06
   libs: [orig]
   env:
     __EGL_VENDOR_LIBRARY_DIRS: $PREFIX/glvnd/egl_vendor.d:$ORIGIN
@@ -17,40 +17,40 @@ base: org.deepin.base/25.2.0 #set the base environment, this can be changed.
 
 sources:
   - kind: file
-    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/commercial/n/nvidia-graphics-drivers/nvidia-graphics-drivers_580.119.02.orig.tar.xz
-    digest: 4ae25fe11e831c8f4759b98f62bb34e40590cbdb5fbeed3cb53a88ba611a0159
-    name: nvidia-graphics-drivers.tar.xz
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/commercial/n/nvidia-graphics-drivers/nvidia-graphics-drivers_535.183.06.orig-arm64.tar.gz
+    digest: 5986149711112cb4e8ff618761fc07cadcb2f21ab0d9b33d830cf4ee299a83b4
+    name: nvidia-graphics-drivers.tar.gz
 
 build: |
   mkdir -p nvidia-graphics-drivers
-  tar --no-same-owner -xf /project/linglong/sources/nvidia-graphics-drivers.tar.xz -C nvidia-graphics-drivers
+  tar --no-same-owner -xf /project/linglong/sources/nvidia-graphics-drivers.tar.gz -C nvidia-graphics-drivers
 
-  driver_name=NVIDIA-Linux-aarch64-580.119.02
+  driver_name=NVIDIA-Linux-aarch64-535.183.06
 
   rm -rf ${driver_name}
 
-  bash "nvidia-graphics-drivers/arm64/${driver_name}.run" -x
+  bash "nvidia-graphics-drivers/nvidia-graphics-drivers-535.183.06.orig-arm64/${driver_name}.run" -x
 
   mkdir -p $PREFIX/orig
   cp -r "${driver_name}"/* $PREFIX/orig/
 
   mkdir -p $PREFIX/glvnd/egl_vendor.d/
   ln -st $PREFIX/glvnd/egl_vendor.d/ $PREFIX/orig/10_nvidia.json
+  ln -st $PREFIX/glvnd/egl_vendor.d/ $PREFIX/orig/10_nvidia_wayland.json
 
   mkdir -p $PREFIX/egl/egl_external_platform.d/
   ln -st $PREFIX/egl/egl_external_platform.d/ $PREFIX/orig/10_nvidia.json
+  ln -st $PREFIX/egl/egl_external_platform.d/ $PREFIX/orig/10_nvidia_wayland.json
   ln -st $PREFIX/egl/egl_external_platform.d/ $PREFIX/orig/15_nvidia_gbm.json
-  ln -st $PREFIX/egl/egl_external_platform.d/ $PREFIX/orig/20_nvidia_xcb.json
-  ln -st $PREFIX/egl/egl_external_platform.d/ $PREFIX/orig/20_nvidia_xlib.json
 
   mkdir -p $PREFIX/vulkan/icd.d/
   ln -st $PREFIX/vulkan/icd.d/ $PREFIX/orig/nvidia_icd.json
 
   mkdir -p $PREFIX/etc
   cat << EOF > $PREFIX/etc/ld.so.conf
-  /opt/extensions/org.deepin.driver.display.nvidia.580-119-02/orig
+  /opt/extensions/org.deepin.driver.display.nvidia.535-183-06/orig
   EOF
 
   ldconfig
 
-  echo 'build done
+  echo 'build done'
